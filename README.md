@@ -4,7 +4,7 @@
 
 ### Un escritorio Linux remoto dentro de Kaggle
 
-[![GitHub](https://img.shields.io/badge/GitHub-AlienOS--Kaggle--Netbook-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/MrAliencito/AlienOS-Kaggle-Netbook)
+[![GitHub](https://img.shields.io/badge/GitHub-AlienOS--Kaggle--Notebook-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/MrAliencito/AlienOS-Kaggle-Notebook)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Selkies](https://img.shields.io/badge/Selkies-2.2.1-6C4CF1?style=flat-square)
 ![XFCE](https://img.shields.io/badge/XFCE-4-2284F2?style=flat-square)
@@ -45,6 +45,7 @@ La idea es simple: abres el notebook en Kaggle, ejecutas las celdas, esperas la 
 | 🔐 **Basic Auth** | Usuario `AlienOS` y contraseña generada en archivo privado |
 | 🛡️ **Sudo sin contraseña** | `sudo -i` y lanzador “Terminal (root)” en Plank |
 | 🧠 **Supervisor** | Reinicia componentes de XFCE si se caen, en el mismo bus D-Bus |
+| 💾 **Persistencia opcional** | Lleva perfiles y datos a `/kaggle/working` para que Kaggle los conserve con **Persistence → Files** |
 
 ---
 
@@ -81,7 +82,13 @@ Capturas reales de una sesión de AlienOS en Kaggle. La URL del túnel y los dat
 3. Selecciona **`AlienOS_Kaggle_Desktop.ipynb`**.
 4. Pulsa **Import**.
 
-### 3. Enciende la sesión
+### 3. Activa Persistence (recomendado)
+
+Antes de encender la sesión, abre **Notebook options / Settings** y en **Persistence** elige **Files** (o **Variables & Files**).
+
+Esto hace que `/kaggle/working` se conserve entre sesiones interactivas. El notebook mueve ahí Desktop, Documents, Downloads, Firefox, OpenCode y configuraciones.
+
+### 4. Enciende la sesión
 
 1. Pulsa **Start Session**.
 2. Si hay cola, espera tu turno.
@@ -91,13 +98,13 @@ Capturas reales de una sesión de AlienOS en Kaggle. La URL del túnel y los dat
 
 > Recomendado: **GPU T4 x2**. También funciona sin GPU, pero con menos rendimiento.
 
-### 4. Ejecuta todo
+### 5. Ejecuta todo
 
 1. Pulsa **Run All**.
 2. Espera a que terminen todas las celdas.
 3. La primera vez puede tardar bastante por las instalaciones.
 
-### 5. Abre el escritorio
+### 6. Abre el escritorio
 
 Al final de la ejecución, en la salida de la celda 14/16, aparece una URL con este formato:
 
@@ -110,7 +117,7 @@ Cópiala y ábrela en otra pestaña del navegador.
 - **Usuario:** `AlienOS`
 - **Contraseña:** se obtiene en el siguiente paso.
 
-### 6. Obtén la contraseña
+### 7. Obtén la contraseña
 
 En una celda nueva del notebook de Kaggle, ejecuta:
 
@@ -128,7 +135,7 @@ Copia la contraseña, pégala en el login y entra.
 
 > No publiques esa contraseña ni la URL del túnel. Si compartes una captura, tapa ambas cosas.
 
-### 7. Listo
+### 8. Listo
 
 Ya tienes el escritorio con Firefox, terminal, Plank y panel. Para root:
 
@@ -171,6 +178,67 @@ Sin escribir contraseña, mediante:
 ```
 
 > ⚠️ Esto da root dentro del contenedor a cualquiera que entre al escritorio. Es cómodo para una sesión efímera de Kaggle, pero no es seguro para producción. Si no lo necesitas, elimina ese archivo o cambia `NOPASSWD:ALL` por una política más restrictiva.
+
+---
+
+## 💾 Persistencia entre sesiones
+
+Kaggle es **efímero** por diseño: al cerrar la sesión se destruye el contenedor. Kaggle ofrece una opción oficial de **Persistence** para sesiones interactivas; el notebook prepara las carpetas para aprovecharla.
+
+### Actívala antes de que se cierre la sesión
+
+En el editor de Kaggle:
+
+**Notebook options / Settings → Persistence → Files** (o **Variables & Files**).
+
+- **Files**: conserva `/kaggle/working`.
+- **Variables & Files**: además guarda variables de Python.
+- Debe estar activada **antes** de que la sesión se detenga.
+- Es **best-effort**: si la sesión crashea, puede perderse igual.
+- Solo aplica a sesiones interactivas, no a `Save & Run All`.
+
+### Qué se conserva con este notebook
+
+El notebook enlaza estas rutas a `/kaggle/working/AlienOS/persist/`:
+
+| Ruta | Contenido |
+|---|---|
+| `~/Desktop`, `~/Documents`, `~/Downloads`, `~/Projects` | Archivos del escritorio |
+| `~/.mozilla` | Perfil de Firefox (marcadores, cookies, sesión) |
+| `~/.local` | Binarios, lanzadores y datos de usuario, incluido OpenCode |
+| `~/.opencode` y `~/opencode` | Instalación/proyecto de OpenCode, si usas esas rutas |
+| `~/.config/opencode` | Configuración de OpenCode |
+| `~/.config/xfce4`, `~/.config/plank`, `~/.config/autostart` | Ajustes de XFCE, Plank y autostart |
+
+### Qué NO se conserva
+
+- **Paquetes del sistema** instalados con `apt` (XFCE, Selkies, Firefox, cloudflared): cada sesión los vuelve a instalar.
+- `/tmp`, `/kaggle/temp`, procesos y memoria.
+- El home fuera de las rutas enlazadas.
+- La contraseña de Selkies (`~/.config/selkies`) queda efímera a propósito.
+- El límite es **20 GB** en `/kaggle/working`.
+
+### Límites de sesión
+
+- **12 horas** máximo para CPU/GPU; **9 horas** para TPU. No se puede extender.
+- La sesión interactiva se detiene tras **~20 minutos de inactividad** (la documentación de GPU menciona hasta 60 min en algunos casos).
+- Si ves el aviso **“Are you still there?”**, pulsa para continuar.
+- Mantén la pestaña de Kaggle activa y ejecuta algo cada pocos minutos si necesitas que no se detenga por inactividad.
+- No hay forma oficial de evitar el máximo de 12 h ni de convertir Kaggle en un servidor permanente.
+
+### Google y Firefox
+
+El perfil de Firefox se conserva, así que las cookies pueden sobrevivir. Aun así, **Google puede pedirte verificar de nuevo** porque la sesión de Kaggle cambia de IP/entorno. No guardes tu contraseña de Google en el notebook.
+
+Para reducir riesgo de perfil corrupto, cierra Firefox antes de detener la sesión.
+
+### OpenCode
+
+Si instalaste OpenCode en `~/.local`, `~/.opencode` o `~/opencode`, debería persistir. Si lo instalaste en otra ruta, muévelo a una de esas o reinstálalo cada sesión.
+
+### Si necesitas persistencia real
+
+Kaggle no es un VPS. Para un escritorio persistente de verdad usa una máquina virtual, un VPS o un workspace que permita almacenamiento permanente. En Kaggle, lo máximo es **Persistence + Save Version** y aceptar que las instalaciones se repiten.
 
 ---
 
@@ -220,6 +288,7 @@ xdg-settings set default-web-browser firefox.desktop
 | Bitrate inicial | `6000 kbps` |
 | Contraseña | `/home/AlienOS/.config/selkies/password` |
 | Estado | `/kaggle/working/AlienOS/Configs/state.json` |
+| Persistencia | `/kaggle/working/AlienOS/persist/` |
 
 ---
 
@@ -284,11 +353,22 @@ sudo visudo -cf /etc/sudoers.d/90-alienos-nopasswd
 </details>
 
 <details>
+<summary><strong>Se borra todo al reiniciar la sesión</strong></summary>
+
+- Activa **Notebook options → Persistence → Files** antes de que se cierre la sesión.
+- Sin Persistence, `/kaggle/working` también se pierde.
+- Los paquetes de `apt` siempre se reinstalan; eso es normal.
+- Firefox/OpenCode solo persisten si están en las rutas enlazadas (`~/.mozilla`, `~/.local`, `~/.opencode`, etc.).
+- El límite de `/kaggle/working` es de 20 GB.
+
+</details>
+
+<details>
 <summary><strong>La sesión se corta</strong></summary>
 
 - Kaggle tiene límites de tiempo y puede cerrar la sesión por inactividad.
 - El Quick Tunnel y el escritorio mueren al terminar la sesión.
-- `/kaggle/working` no es almacenamiento permanente.
+- `/kaggle/working` no es almacenamiento permanente sin Persistence.
 
 </details>
 
@@ -301,6 +381,7 @@ sudo visudo -cf /etc/sudoers.d/90-alienos-nopasswd
 - El **Quick Tunnel es público** (aunque la URL sea difícil de adivinar), no tiene SLA y cambia en cada ejecución.
 - **Limpia los outputs** del notebook antes de compartirlo o publicarlo.
 - No subas `state.json`, `selkies.env`, `password`, logs, `*.pid`, el binario `cloudflared` ni `.ipynb_checkpoints`.
+- Si activas **Persistence**, `/kaggle/working` puede contener el perfil de Firefox (cookies), datos de OpenCode y archivos personales. No hagas público ese notebook ni compartas su output.
 - Si alguna vez publicas una contraseña o un token, **rótalos** y borra el historial; no basta con un commit nuevo.
 - Revisa la [Acceptable Use Policy](https://www.kaggle.com/aup) y los [Terms](https://www.kaggle.com/terms) de Kaggle. No uses este proyecto para ofrecer servicios a terceros.
 
