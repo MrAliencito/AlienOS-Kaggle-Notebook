@@ -214,6 +214,11 @@ El notebook enlaza estas rutas a `/kaggle/working/AlienOS/persist/`:
 | `~/.opencode` y `~/opencode` | Instalación/proyecto de OpenCode, si usas esas rutas |
 | `~/.config/opencode` | Configuración de OpenCode |
 | `~/.config/xfce4`, `~/.config/plank`, `~/.config/autostart` | Ajustes de XFCE, Plank y autostart |
+| `~/Aplicaciones` | Apps instaladas, como RPCS3 |
+| `~/.config/rpcs3` | Configuración, firmware y saves de RPCS3 |
+| `~/.cache/rpcs3` | Caché PPU de RPCS3 (evita recompilar) |
+
+Para RPCS3: dejá el AppImage en `~/Aplicaciones`, el firmware/config en `~/.config/rpcs3` y la caché en `~/.cache/rpcs3`. Con **Persistence → Files** sobreviven al reinicio, aunque la primera compilación de módulos PPU puede tardar varios minutos.
 
 ### Qué NO se conserva
 
