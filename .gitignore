@@ -1,0 +1,36 @@
+# Secretos y estado de ejecución
+state.json
+selkies.env
+start_selkies.sh
+password
+*.pid
+*.log
+cloudflared
+public_url.txt
+dbus_address
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Kaggle
+kaggle.json
+.kaggle/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Capturas temporales, originales sin redactar o demasiado pesadas
+docs/screenshots/raw/
+docs/screenshots/*.tmp
+docs/screenshots/*.psd
+docs/screenshots/*.xcf
