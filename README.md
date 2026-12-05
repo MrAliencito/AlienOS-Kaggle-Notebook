@@ -224,6 +224,7 @@ El notebook enlaza estas rutas a `/kaggle/working/AlienOS/persist/`:
 - La sesión interactiva se detiene tras **~20 minutos de inactividad** (la documentación de GPU menciona hasta 60 min en algunos casos).
 - Si ves el aviso **“Are you still there?”**, pulsa para continuar.
 - Mantén la pestaña de Kaggle activa y ejecuta algo cada pocos minutos si necesitas que no se detenga por inactividad.
+- Usar el escritorio en otra pestaña **no cuenta** como actividad para Kaggle: vuelve a la pestaña del notebook cada pocos minutos.
 - No hay forma oficial de evitar el máximo de 12 h ni de convertir Kaggle en un servidor permanente.
 
 ### Google y Firefox
