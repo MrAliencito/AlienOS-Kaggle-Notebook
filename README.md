@@ -53,15 +53,20 @@ La idea es simple: abres el notebook en Kaggle, ejecutas las celdas, esperas la 
 
 Capturas reales de una sesión de AlienOS en Kaggle. La URL del túnel y los datos sensibles están ocultos o recortados.
 
-| Firefox en el escritorio | Diagnóstico de hardware |
+| Login de Selkies | Firefox en el escritorio |
 |---|---|
-| ![Firefox con test de velocidad](docs/screenshots/01-firefox.png) | ![Terminal con informe de hardware](docs/screenshots/02-terminal.png) |
-| **Firefox + test de velocidad** | **SO, CPU y RAM** |
+| ![Login de Selkies con la URL difuminada](docs/screenshots/06-login.png) | ![Firefox con test de velocidad](docs/screenshots/01-firefox.png) |
+| **Login (URL difuminada)** | **Firefox + test de velocidad** |
 
-| GPU NVIDIA T4 | CUDA y PyTorch |
+| Diagnóstico de hardware | GPU NVIDIA T4 |
 |---|---|
-| ![nvidia-smi con dos Tesla T4](docs/screenshots/03-nvidia-smi.png) | ![CUDA y PyTorch disponibles](docs/screenshots/04-cuda-pytorch.png) |
-| **Dos Tesla T4** | **CUDA 13 y PyTorch** |
+| ![Terminal con informe de hardware](docs/screenshots/02-terminal.png) | ![nvidia-smi con dos Tesla T4](docs/screenshots/03-nvidia-smi.png) |
+| **SO, CPU y RAM** | **Dos Tesla T4** |
+
+| CUDA y PyTorch | Sesión de Kaggle |
+|---|---|
+| ![CUDA y PyTorch disponibles](docs/screenshots/04-cuda-pytorch.png) | ![Sesión de Kaggle con GPU T4 x2](docs/screenshots/05-kaggle-session.png) |
+| **CUDA 13 y PyTorch** | **Sesión T4 x2** |
 
 ---
 
