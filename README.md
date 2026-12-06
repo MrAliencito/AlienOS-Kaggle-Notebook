@@ -2,8 +2,12 @@
 
 # 👽 AlienOS
 
-### Un escritorio Linux remoto dentro de Kaggle
+**Un escritorio Linux completo dentro de un notebook de Kaggle.**
 
+**XFCE4 + Firefox + audio + portapapeles + `sudo` sin contraseña, servido desde Kaggle con Selkies y Cloudflare Tunnel.**
+Abres el notebook, ejecutas las celdas y entrás desde el navegador.
+
+[![Stars](https://img.shields.io/github/stars/MrAliencito/AlienOS-Kaggle-Notebook?style=flat-square&color=5EEAD4&label=stars)](https://github.com/MrAliencito/AlienOS-Kaggle-Notebook/stargazers)
 [![GitHub](https://img.shields.io/badge/GitHub-AlienOS--Kaggle--Notebook-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/MrAliencito/AlienOS-Kaggle-Notebook)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Selkies](https://img.shields.io/badge/Selkies-2.2.1-6C4CF1?style=flat-square)
@@ -12,9 +16,9 @@
 ![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-experimental-F59E0B?style=flat-square)
 
-**XFCE4 + Firefox + audio + portapapeles + `sudo` sin contraseña, servido desde Kaggle con Selkies y Cloudflare Tunnel.**
+[📸 Capturas](#-capturas) · [🚀 Inicio rápido](#-inicio-rápido-en-kaggle) · [🧯 Problemas](#-solución-de-problemas) · [🔐 Seguridad](#-seguridad-y-kaggle) · [🇬🇧 English](README.en.md)
 
-[🚀 Inicio rápido](#-inicio-rápido-en-kaggle) · [📸 Capturas](#-capturas) · [🧯 Problemas](#-solución-de-problemas) · [🔐 Seguridad](#-seguridad-y-kaggle)
+![Demo de AlienOS: escritorio XFCE, terminal, nvidia-smi y CUDA corriendo dentro de un notebook de Kaggle](docs/media/demo.gif)
 
 </div>
 
@@ -30,6 +34,12 @@
 AlienOS monta un escritorio **XFCE4** dentro de una sesión de Kaggle, lo sirve con **Selkies** (WebSockets por defecto) y lo publica mediante un **Cloudflare Quick Tunnel**. No sustituye el sistema operativo de Kaggle: usa su userspace Ubuntu-compatible y una sesión aislada.
 
 La idea es simple: abres el notebook en Kaggle, ejecutas las celdas, esperas la URL y entras desde el navegador como si fuera un escritorio Linux remoto.
+
+### Por qué existe esto
+
+Nació de una pregunta simple: **¿qué tan lejos se puede llevar una sesión de Kaggle antes de que deje de parecer un notebook?** La respuesta terminó siendo un escritorio XFCE completo, con audio, portapapeles, navegador y GPU.
+
+Es un experimento de ingeniería, no un producto. Sirve para entender por dentro cómo funcionan los escritorios remotos en el navegador —Xvfb, WebSockets/WebRTC, códecs, túneles— usando hardware que ya tenés.
 
 ### Lo que incluye
 
@@ -397,6 +407,16 @@ sudo visudo -cf /etc/sudoers.d/90-alienos-nopasswd
 - Revisa la [Acceptable Use Policy](https://www.kaggle.com/aup) y los [Terms](https://www.kaggle.com/terms) de Kaggle. No uses este proyecto para ofrecer servicios a terceros.
 
 Más detalles en [SECURITY.md](SECURITY.md).
+
+---
+
+## ⭐ Si te sirvió
+
+Si este experimento te ahorró tiempo o te dio ideas, dejá una estrella en el repo: es lo que hace que más gente lo encuentre y lo pruebe.
+
+[![Star this repo](https://img.shields.io/badge/⭐_Dejar_una_estrella-181717?style=for-the-badge&logo=github)](https://github.com/MrAliencito/AlienOS-Kaggle-Notebook)
+
+¿Encontraste un bug o algo que no arranca? Abrí un [issue](https://github.com/MrAliencito/AlienOS-Kaggle-Notebook/issues) con el log de la celda que falló.
 
 ---
 
